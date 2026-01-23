@@ -53,4 +53,11 @@ public class UserController {
             );
         }
     }
+    
+    @PostMapping("/resend-otp")
+    public ResponseEntity<?> resendOtp(@RequestBody Map<String, String> request) {
+        userService.resendOtp(request.get("email"));
+        return ResponseEntity.ok(Map.of("message", "OTP resent successfully"));
+    }
+    
 }

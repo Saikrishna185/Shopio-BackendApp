@@ -48,6 +48,10 @@ public class AuthService implements AuthServiceContract {
         if(!passwordEncoder.matches(password, users.getPassword())) {
             throw new RuntimeException("Invalid username or password");
         }
+        
+        if(!users.isEmailVerified()) {
+            throw new RuntimeException("Please verify your email before logging in");
+        }
         return users;
     }
     

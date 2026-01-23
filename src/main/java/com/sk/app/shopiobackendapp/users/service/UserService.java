@@ -53,4 +53,19 @@ public class UserService implements UserServiceContract {
         users.setEmailVerified(true);
         userRepository.save(users);
     }
+    
+    @Override
+    public void resendOtp(String email) {
+        
+        Users user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        
+        if (user.isEmailVerified()) {
+            throw new RuntimeException("Email already verified");
+        }
+        
+        String otp = emailOtpService.generateOtp(email);
+        emailNotificationService.sendOtpEmail(email, otp);
+    }
+    
 }

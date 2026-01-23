@@ -33,8 +33,7 @@ public class AuthController {
                     .secure(false)
                     .path("/")
                     .maxAge(3600)
-                    .domain("localhost")
-                    .sameSite("none")
+                    .sameSite("lax")
                     .build();
             response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
             
@@ -43,4 +42,16 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", e.getMessage()));
         }
     }
+    
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout(HttpServletResponse response) {
+        ResponseCookie cookie = ResponseCookie.from("authToken", "")
+                .path("/")
+                .maxAge(0)
+                .build();
+        
+        response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+        return ResponseEntity.ok(Map.of("message", "Logged out"));
+    }
+    
 }
